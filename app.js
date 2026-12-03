@@ -23,40 +23,48 @@ const WEB = { opoalerta: "https://opoalerta.es" };
 // Idioma de la página: <html lang="en"> en / y <html lang="es"> en /es/.
 const IDIOMA = document.documentElement.lang === "es" ? "es" : "en";
 
-// Descripción propia de cada proyecto en los dos idiomas. La de GitHub queda
+// Nombre de verdad y descripción propia de cada proyecto en los dos idiomas. La de GitHub queda
 // solo como reserva para los repos nuevos que aún no estén aquí.
 const DESCRIPCIONES = {
   "opoalerta": {
-    en: "Free, unified search engine for public-sector job openings in Spain, built on official open data.",
-    es: "Buscador unificado y gratuito de convocatorias de empleo público en España, sobre datos abiertos oficiales.",
+    nombre: "OpoAlerta",
+    en: "Every public-sector job opening in Spain, in one search. Reads the official gazettes every day.",
+    es: "Todas las oposiciones de España en un solo buscador. Lee cada día el BOE y los boletines autonómicos.",
   },
   "utrecht-beslist": {
-    en: "Utrecht city council decisions in plain language, in eight languages.",
-    es: "Las decisiones del ayuntamiento de Utrecht en lenguaje claro, en ocho idiomas.",
+    nombre: "Utrecht Beslist",
+    en: "What Utrecht's city council decides, without the jargon, in eight languages. Updates itself daily.",
+    es: "Qué decide el ayuntamiento de Utrecht, contado sin jerga y en ocho idiomas. Se actualiza solo cada día.",
   },
   "utrecht-voor-jou": {
-    en: "Multilingual guide to free benefits, grants and services in Utrecht.",
-    es: "Guía multilingüe de ayudas, subvenciones y servicios gratuitos en Utrecht.",
-  },
-  "gamecalendar-mcp": {
-    en: "MCP server for the GameCalendar database. Read-only by default.",
-    es: "Servidor MCP para la base de datos de GameCalendar. Solo lectura por defecto.",
+    nombre: "Utrecht Voor Jou",
+    en: "The Utrecht benefits almost nobody knows about: 56 of them, in nine languages, with an “am I eligible?” check.",
+    es: "Las ayudas de Utrecht que casi nadie conoce: 56, en nueve idiomas, con un test de «¿me corresponde?».",
   },
   "filmoteca": {
-    en: "Self-hosted film diary: log, rate and review what you watch.",
-    es: "Diario de cine autoalojado: registra, puntúa y reseña lo que ves.",
+    nombre: "Filmoteca",
+    en: "My film diary: I log, rate and review what I watch. Imports your IMDb history.",
+    es: "Mi diario de cine: apunto lo que veo, lo puntúo y lo reseño. Importa tu historial de IMDb.",
   },
   "mijnutrecht": {
-    en: "My guide to Utrecht, my new home.",
-    es: "Mi guía de Utrecht, mi nueva casa.",
+    nombre: "Mijn Utrecht",
+    en: "Utrecht from someone who lives there: for visiting, for moving in, and a self-guided walking tour on your phone.",
+    es: "Utrecht contada por alguien que vive allí: para visitarla, para mudarte y con un free tour en el móvil.",
   },
   "mina-pontevedra": {
-    en: "Local guide and digital free tour of Pontevedra, Galicia.",
-    es: "Guía local y free tour digital de Pontevedra, en Galicia.",
+    nombre: "Miña Pontevedra",
+    en: "A guide to Pontevedra with a walking tour that narrates each stop by GPS. Works offline.",
+    es: "Guía de Pontevedra con un free tour que te narra cada parada por GPS. Funciona sin conexión.",
   },
   "kaktus.dev": {
-    en: "Frontend micro-interactions and Web API patterns in plain HTML, CSS and JS.",
-    es: "Micro-interacciones de frontend y patrones de Web API en HTML, CSS y JS a pelo.",
+    nombre: "kaktus.dev",
+    en: "38 micro-interactions in plain HTML, CSS and JS, ready to copy. No frameworks.",
+    es: "38 micro-interacciones en HTML, CSS y JS puros, listas para copiar. Sin frameworks.",
+  },
+  "gamecalendar-mcp": {
+    nombre: "GameCalendar MCP",
+    en: "Lets Claude query the GameCalendar catalogue. Read-only unless you switch writing on.",
+    es: "Permite a Claude consultar el catálogo de GameCalendar. Solo lectura, salvo que lo actives.",
   },
 };
 
@@ -80,7 +88,7 @@ function tarjeta(repo) {
   enlace.rel = "noopener";
 
   const titulo = document.createElement("h3");
-  titulo.textContent = repo.name;
+  titulo.textContent = DESCRIPCIONES[repo.name]?.nombre || repo.name;
 
   const texto = document.createElement("p");
   texto.textContent =
