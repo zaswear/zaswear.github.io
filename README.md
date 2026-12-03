@@ -2,7 +2,8 @@
 
 Web personal de Nacho Pérez (zaswear). HTML + CSS + JS a mano, sin build ni dependencias.
 La lista de proyectos va fija en el HTML, en orden de importancia (ya no se pide a la API
-de GitHub). La fuente JetBrains Mono se sirve desde `fonts/`, sin Google Fonts.
+de GitHub). Fuentes servidas desde `fonts/`, sin Google Fonts: JetBrains Mono para títulos
+y etiquetas, IBM Plex Sans para el texto largo (bio y descripciones).
 
 ## Ver en local
 
