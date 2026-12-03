@@ -1,26 +1,14 @@
 :root {
-  --bg: #ffffff;
-  --card: #f9fafb;
+  --bg: #faf8f4;        /* blanco roto */
+  --card: #f3f0ea;
   --text: #383838;
   --text-strong: #181818;
   --muted: #6b6b6b;
-  --border: #e5e5e5;
+  --border: #e4e0d8;
   --accent: #8ac6f7;        /* el azul del retrato */
   --accent-soft: #e3f1fd;
   --font: "JetBrains Mono", ui-monospace, monospace;
   --max: min(50rem, 88%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12161f;
-    --card: #1a2030;
-    --text: #d4d8e0;
-    --text-strong: #ffffff;
-    --muted: #9aa3b5;
-    --border: #2a3245;
-    --accent-soft: #1e3550;
-  }
 }
 
 * { box-sizing: border-box; }
