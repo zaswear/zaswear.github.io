@@ -114,16 +114,23 @@ h2 { font-size: 1.2rem; }
 /* Pie */
 .footer {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem;
+  align-items: center;
+  gap: 2rem;
   margin-top: 4rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
   font-size: 13px;
   color: var(--muted);
 }
-.footer a { font-weight: 500; color: var(--muted); }
+.footer > span { margin-inline-end: auto; }
+.footer a { display: inline-flex; padding: 4px; margin: -4px; }
+.footer-icon {
+  width: 16px;
+  height: 16px;
+  fill: #525252;
+  transition: transform .2s, fill .2s;
+}
+.footer a:hover .footer-icon { transform: scale(1.1); fill: var(--text-strong); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
