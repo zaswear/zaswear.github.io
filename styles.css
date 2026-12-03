@@ -81,6 +81,7 @@ h2 { font-size: 1.2rem; }
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
@@ -92,6 +93,30 @@ h2 { font-size: 1.2rem; }
   transition: background .2s, box-shadow .2s;
 }
 .card:hover { background: var(--card); box-shadow: none; }
+.card-link { color: inherit; font-weight: inherit; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.repo-link {
+  position: relative;          /* por encima del ::after del enlace principal */
+  z-index: 1;
+  display: inline-flex;
+  padding: 6px;
+  margin: -6px;
+  border-radius: 6px;
+}
+.repo-link svg {
+  width: 14px;
+  height: 14px;
+  fill: #a3a3a3;
+  transition: fill .2s, transform .2s;
+}
+.repo-link:hover svg, .repo-link:focus-visible svg { fill: var(--text-strong); transform: scale(1.1); }
 .card h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
 .card p { margin: .75rem 0 1rem; font-size: 14px; line-height: 1.5; color: var(--muted); flex-grow: 1; }
 
