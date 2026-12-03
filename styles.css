@@ -176,3 +176,70 @@ h2 { font-size: 1.2rem; }
   * { transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+.intro-with-kirby {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.intro-with-kirby .bio { margin-bottom: 0; }
+.intro-with-kirby .kirby-mascot { margin-bottom: .15rem; }
+
+@media (max-width: 34rem) {
+  .intro-with-kirby { grid-template-columns: 1fr; gap: .25rem; }
+  .intro-with-kirby .kirby-mascot { justify-self: end; }
+  .intro-with-kirby + .section { margin-top: 1.5rem; }
+}
+
+.kirby-mascot {
+  display: block;
+  width: 144px;
+  height: 96px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 700% 100%;
+  background-image: url("data:image/png;base64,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");
+  image-rendering: pixelated;
+  cursor: pointer;
+  animation: kirby-routine 8680ms step-end infinite;
+}
+
+.kirby-mascot[aria-pressed="true"] { animation-play-state: paused; }
+.kirby-mascot:focus-visible { outline: 2px solid #477791; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kirby-mascot:not([aria-pressed="false"]) { animation-play-state: paused; }
+}
+
+@keyframes kirby-routine {
+  0.000% { background-position-x: 0.0000%; }
+  5.184% { background-position-x: 16.6667%; }
+  7.258% { background-position-x: 0.0000%; }
+  9.332% { background-position-x: 16.6667%; }
+  11.406% { background-position-x: 0.0000%; }
+  13.479% { background-position-x: 16.6667%; }
+  15.553% { background-position-x: 0.0000%; }
+  21.889% { background-position-x: 33.3333%; }
+  23.963% { background-position-x: 0.0000%; }
+  28.802% { background-position-x: 50.0000%; }
+  38.594% { background-position-x: 33.3333%; }
+  40.783% { background-position-x: 0.0000%; }
+  43.318% { background-position-x: 66.6667%; }
+  55.991% { background-position-x: 0.0000%; }
+  62.212% { background-position-x: 83.3333%; }
+  65.207% { background-position-x: 100.0000%; }
+  68.779% { background-position-x: 83.3333%; }
+  71.774% { background-position-x: 100.0000%; }
+  75.346% { background-position-x: 83.3333%; }
+  78.341% { background-position-x: 100.0000%; }
+  81.912% { background-position-x: 0.0000%; }
+  88.825% { background-position-x: 16.6667%; }
+  90.899% { background-position-x: 0.0000%; }
+  92.972% { background-position-x: 16.6667%; }
+  95.046% { background-position-x: 0.0000%; }
+}
