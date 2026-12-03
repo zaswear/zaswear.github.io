@@ -128,6 +128,8 @@ async function cargar() {
           .catch(() => null),
       ),
     );
+    // Si falla alguna (límite de la API), mejor la lista completa del HTML que una a medias.
+    if (extra.some((r) => r === null)) return;
     const ahora = new Date().toISOString();
     const manuales = SIN_REPO.map((p) => ({ ...p, fork: false, private: false, owner: { login: "" }, pushed_at: ahora }));
     const repos = [...manuales, ...(await res.json()), ...extra.filter(Boolean)]
