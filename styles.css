@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
 :root {
   --bg: #faf8f4;        /* blanco roto */
   --card: #f3f0ea;
@@ -121,23 +129,9 @@ h2 { font-size: 1.2rem; }
 .card p { margin: .75rem 0 1rem; font-size: 14px; line-height: 1.5; color: var(--muted); flex-grow: 1; }
 
 .stack {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: .01em;
-}
-.lang {
-  align-self: flex-start;
-  font-size: 12px;
-  color: var(--muted);
-}
-.lang::before {
-  content: "";
-  display: inline-block;
-  width: .6em;
-  height: .6em;
-  margin-right: .45em;
-  border-radius: 50%;
-  background: var(--dot, var(--accent));
 }
 
 /* Pie */
