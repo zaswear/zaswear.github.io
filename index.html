@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nacho Pérez · zaswear</title>
+  <meta name="description" content="Nacho Pérez (zaswear): desarrollador web. Proyectos personales, herramientas y experimentos.">
+  <link rel="canonical" href="https://zaswear.es/">
+  <link rel="icon" href="/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zaswear.es/">
+  <meta property="og:title" content="Nacho Pérez · zaswear">
+  <meta property="og:description" content="Desarrollador web. Proyectos personales, herramientas y experimentos.">
+  <meta property="og:image" content="https://zaswear.es/foto.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="profile-link" aria-label="Inicio">
+      <img class="profile-img" src="/foto.jpg" alt="Retrato de Nacho Pérez" width="64" height="64">
+    </a>
+    <div class="nav-links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="https://github.com/zaswear" target="_blank" rel="noopener" class="external-link">GitHub</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="intro">Hola, soy Nacho 👋</h1>
+
+    <p class="bio">
+      Ignacio Pérez, <strong>zaswear</strong> en internet. Desarrollador web español viviendo en los Países Bajos.
+      Hago proyectos pequeños que resuelven cosas concretas: lectores de RSS, calendarios de videojuegos,
+      guías de ciudad o kits de emergencia que funcionan sin conexión. Me gusta que todo corra en el navegador,
+      sin servidores de más, y si hace falta IA, que sea un modelo local.
+    </p>
+
+    <section class="section" id="proyectos">
+      <div class="section-header">
+        <h2>Proyectos</h2>
+        <a href="https://github.com/zaswear?tab=repositories" target="_blank" rel="noopener" class="view-all">Ver GitHub ↗</a>
+      </div>
+
+      <!-- Lista de reserva: app.js la sustituye por los repos públicos en vivo. -->
+      <div class="project-grid" id="project-grid">
+        <a class="card" href="https://github.com/zaswear/open-refugio"><h3>open-refugio</h3><p>Kit personal de preparación ante emergencias, offline y sin dependencias (EN / ES / NL).</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://zaswear.github.io/theartnoveau/"><h3>theartnoveau</h3><p>El Art Nouveau con imágenes y esquemas.</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://zaswear.github.io/tengohambre/"><h3>tengohambre</h3><p>Quiero comer pero no sé a dónde ir.</p><span class="lang">HTML</span></a>
+        <a class="card" href="https://github.com/zaswear/mina-pontevedra"><h3>mina-pontevedra</h3><p>Guía local y free tour digital de Pontevedra (Galicia).</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://zaswear.github.io/mijnutrecht/"><h3>mijnutrecht</h3><p>Mi nueva casa.</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://github.com/zaswear/filmoteca"><h3>filmoteca</h3><p>Diario de cine autoalojado: registra, puntúa y reseña lo que ves.</p><span class="lang">TypeScript</span></a>
+        <a class="card" href="https://github.com/zaswear/gamecalendar-mcp"><h3>gamecalendar-mcp</h3><p>Servidor MCP para la base de datos de GameCalendar.</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://zaswear.github.io/kaktus.dev/"><h3>kaktus.dev</h3><p>Micro-interacciones de frontend y patrones de Web API.</p><span class="lang">HTML</span></a>
+        <a class="card" href="https://zaswear.github.io/chronos-rss/"><h3>chronos-rss</h3><p>Lector de feeds RSS enfocado en la lectura limpia, todo en el cliente.</p><span class="lang">JavaScript</span></a>
+        <a class="card" href="https://visita-nl-conmigo.vercel.app"><h3>VisitaNLConmigo</h3><p>Visita los Países Bajos conmigo.</p><span class="lang">HTML</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Nacho Pérez</span>
+    <a href="https://github.com/zaswear" target="_blank" rel="noopener" class="external-link">github.com/zaswear</a>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
