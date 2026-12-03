@@ -120,6 +120,11 @@ h2 { font-size: 1.2rem; }
 .card h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
 .card p { margin: .75rem 0 1rem; font-size: 14px; line-height: 1.5; color: var(--muted); flex-grow: 1; }
 
+.stack {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
 .lang {
   align-self: flex-start;
   font-size: 12px;

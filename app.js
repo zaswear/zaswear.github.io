@@ -37,41 +37,49 @@ const DESCRIPCIONES = {
     nombre: "OpoAlerta",
     en: "Every public-sector job opening in Spain, in one search. Reads the official gazettes every day.",
     es: "Todas las oposiciones de España en un solo buscador. Lee cada día el BOE y los boletines autonómicos.",
+    stack: { en: ["Python", "Next.js", "Open data"], es: ["Python", "Next.js", "Datos abiertos"] },
   },
   "utrecht-beslist": {
     nombre: "Utrecht Beslist",
     en: "What Utrecht's city council decides, without the jargon, in eight languages. Updates itself daily.",
     es: "Qué decide el ayuntamiento de Utrecht, contado sin jerga y en ocho idiomas. Se actualiza solo cada día.",
+    stack: { en: ["Python", "LLM", "Static site"], es: ["Python", "LLM", "Web estática"] },
   },
   "utrecht-voor-jou": {
     nombre: "Utrecht Voor Jou",
     en: "The Utrecht benefits almost nobody knows about: 56 of them, in nine languages, with an “am I eligible?” check.",
     es: "Las ayudas de Utrecht que casi nadie conoce: 56, en nueve idiomas, con un test de «¿me corresponde?».",
+    stack: { en: ["Vanilla JS", "PWA", "9 languages"], es: ["Vanilla JS", "PWA", "9 idiomas"] },
   },
   "filmoteca": {
     nombre: "Filmoteca",
     en: "My film diary: I log, rate and review what I watch. Imports your IMDb history.",
     es: "Mi diario de cine: apunto lo que veo, lo puntúo y lo reseño. Importa tu historial de IMDb.",
+    stack: { en: ["Next.js", "Prisma", "PostgreSQL"], es: ["Next.js", "Prisma", "PostgreSQL"] },
   },
   "mijnutrecht": {
     nombre: "Mijn Utrecht",
     en: "Utrecht from someone who lives there: for visiting, for moving in, and a self-guided walking tour on your phone.",
     es: "Utrecht contada por alguien que vive allí: para visitarla, para mudarte y con un free tour en el móvil.",
+    stack: { en: ["Vanilla JS", "Leaflet", "OSM"], es: ["Vanilla JS", "Leaflet", "OSM"] },
   },
   "mina-pontevedra": {
     nombre: "Miña Pontevedra",
     en: "A guide to Pontevedra with a walking tour that narrates each stop by GPS. Works offline.",
     es: "Guía de Pontevedra con un free tour que te narra cada parada por GPS. Funciona sin conexión.",
+    stack: { en: ["Leaflet", "Web Speech", "PWA"], es: ["Leaflet", "Web Speech", "PWA"] },
   },
   "kaktus.dev": {
     nombre: "kaktus.dev",
     en: "38 micro-interactions in plain HTML, CSS and JS, ready to copy. No frameworks.",
     es: "38 micro-interacciones en HTML, CSS y JS puros, listas para copiar. Sin frameworks.",
+    stack: { en: ["HTML", "CSS", "JS"], es: ["HTML", "CSS", "JS"] },
   },
   gamecalendar: {
     nombre: "GameCalendar",
     en: "Which games come out each week, with critic scores and industry events. No ads, no accounts.",
     es: "Qué juegos salen cada semana, con las notas de la crítica y los eventos del sector. Sin anuncios ni cuentas.",
+    stack: { en: ["Vanilla JS", "PostgreSQL", "IGDB"], es: ["Vanilla JS", "PostgreSQL", "IGDB"] },
   },
 };
 
@@ -114,7 +122,13 @@ function tarjeta(repo) {
 
   const pie = document.createElement("div");
   pie.className = "card-foot";
-  if (repo.language) {
+  const stack = DESCRIPCIONES[repo.name]?.stack?.[IDIOMA];
+  if (stack) {
+    const etiquetas = document.createElement("span");
+    etiquetas.className = "stack";
+    etiquetas.textContent = stack.join(" · ");
+    pie.append(etiquetas);
+  } else if (repo.language) {
     const lang = document.createElement("span");
     lang.className = "lang";
     lang.textContent = repo.language;
