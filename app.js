@@ -8,6 +8,7 @@ const EXCLUIR = new Set([
   `${USUARIO}.github.io`,
   "open-refugio",
   "theartnoveau",
+  "gamecalendar-mcp", // en su lugar sale la web, GameCalendar
 ]);
 
 // Repos de otras organizaciones que sí son míos: la API de usuario no los devuelve.
@@ -15,6 +16,12 @@ const EXTRA = [
   "opoalerta/opoalerta",
   "utrecht-voor-iedereen/utrecht-beslist",
   "utrecht-voor-iedereen/utrecht-voor-jou",
+];
+
+// Proyectos con repo privado: salen como tarjeta enlazada a su web, nunca al código.
+// Van siempre arriba (pushed_at = ahora).
+const SIN_REPO = [
+  { name: "gamecalendar", homepage: "https://gamecalendar.es", language: "JavaScript" },
 ];
 
 // Web pública cuando la del repo no es la buena.
@@ -61,10 +68,10 @@ const DESCRIPCIONES = {
     en: "38 micro-interactions in plain HTML, CSS and JS, ready to copy. No frameworks.",
     es: "38 micro-interacciones en HTML, CSS y JS puros, listas para copiar. Sin frameworks.",
   },
-  "gamecalendar-mcp": {
-    nombre: "GameCalendar MCP",
-    en: "Lets Claude query the GameCalendar catalogue. Read-only unless you switch writing on.",
-    es: "Permite a Claude consultar el catálogo de GameCalendar. Solo lectura, salvo que lo actives.",
+  gamecalendar: {
+    nombre: "GameCalendar",
+    en: "Which games come out each week, with critic scores and industry events. No ads, no accounts.",
+    es: "Qué juegos salen cada semana, con las notas de la crítica y los eventos del sector. Sin anuncios ni cuentas.",
   },
 };
 
@@ -121,7 +128,9 @@ async function cargar() {
           .catch(() => null),
       ),
     );
-    const repos = [...(await res.json()), ...extra.filter(Boolean)]
+    const ahora = new Date().toISOString();
+    const manuales = SIN_REPO.map((p) => ({ ...p, fork: false, private: false, owner: { login: "" }, pushed_at: ahora }));
+    const repos = [...manuales, ...(await res.json()), ...extra.filter(Boolean)]
       .filter((r) => !r.fork && !r.private && !(r.owner.login === USUARIO && EXCLUIR.has(r.name)))
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
     if (repos.length) grid.replaceChildren(...repos.map(tarjeta));
