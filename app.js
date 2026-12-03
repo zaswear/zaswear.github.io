@@ -7,3 +7,15 @@ for (const a of document.querySelectorAll("a.email")) {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+const kirby = document.querySelector(".kirby-mascot");
+if (kirby) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const syncMotion = () => kirby.setAttribute("aria-pressed", String(reducedMotion.matches));
+  syncMotion();
+  reducedMotion.addEventListener("change", syncMotion);
+  kirby.addEventListener("click", () => {
+    const paused = kirby.getAttribute("aria-pressed") === "true";
+    kirby.setAttribute("aria-pressed", String(!paused));
+  });
+}
