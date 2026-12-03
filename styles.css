@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans.woff2") format("woff2");
+}
+
 :root {
   --bg: #faf8f4;        /* blanco roto */
   --card: #f3f0ea;
@@ -8,6 +24,7 @@
   --accent: #8ac6f7;        /* el azul del retrato */
   --accent-soft: #e3f1fd;
   --font: "JetBrains Mono", ui-monospace, monospace;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;   /* texto largo: bio y descripciones */
   --max: min(50rem, 88%);
 }
 
@@ -58,7 +75,7 @@ h2 { font-size: 1.2rem; }
 }
 .profile-link:hover .profile-img { transform: rotate(-6deg) scale(1.04); }
 
-.bio { margin: 0 0 1.5rem; }
+.bio { margin: 0 0 1.5rem; font-family: var(--font-text); font-size: 17px; line-height: 1.6; }
 .bio strong { color: var(--text-strong); }
 
 /* Proyectos */
@@ -118,26 +135,12 @@ h2 { font-size: 1.2rem; }
 }
 .repo-link:hover svg, .repo-link:focus-visible svg { fill: var(--text-strong); transform: scale(1.1); }
 .card h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
-.card p { margin: .75rem 0 1rem; font-size: 14px; line-height: 1.5; color: var(--muted); flex-grow: 1; }
+.card p { margin: .75rem 0 1rem; font-family: var(--font-text); font-size: 15px; line-height: 1.5; color: var(--muted); flex-grow: 1; }
 
 .stack {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: .01em;
-}
-.lang {
-  align-self: flex-start;
-  font-size: 12px;
-  color: var(--muted);
-}
-.lang::before {
-  content: "";
-  display: inline-block;
-  width: .6em;
-  height: .6em;
-  margin-right: .45em;
-  border-radius: 50%;
-  background: var(--dot, var(--accent));
 }
 
 /* Pie */

@@ -1,8 +1,9 @@
 # zaswear.github.io → zaswear.es
 
 Web personal de Nacho Pérez (zaswear). HTML + CSS + JS a mano, sin build ni dependencias.
-Los proyectos se cargan en vivo desde la API pública de GitHub (`app.js`); la lista del
-`index.html` es la reserva por si la API falla.
+La lista de proyectos va fija en el HTML, en orden de importancia (ya no se pide a la API
+de GitHub). Fuentes servidas desde `fonts/`, sin Google Fonts: JetBrains Mono para títulos
+y etiquetas, IBM Plex Sans para el texto largo (bio y descripciones).
 
 ## Ver en local
 
