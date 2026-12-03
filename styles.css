@@ -57,7 +57,6 @@ h2 { font-size: 1.2rem; }
   transition: transform .25s;
 }
 .profile-link:hover .profile-img { transform: rotate(-6deg) scale(1.04); }
-.nav-links a { margin-left: 1.5rem; font-size: .95rem; }
 
 .bio { margin: 0 0 1.5rem; }
 .bio strong { color: var(--text-strong); }
