@@ -124,6 +124,14 @@ h2 { font-size: 1.2rem; }
 }
 .footer > span { margin-inline-end: auto; }
 .footer a { display: inline-flex; padding: 4px; margin: -4px; }
+.lang-switch {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #525252;
+  transition: color .2s;
+}
+.lang-switch:hover { color: var(--text-strong); }
 .footer-icon {
   width: 16px;
   height: 16px;

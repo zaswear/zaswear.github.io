@@ -20,6 +20,48 @@ const EXTRA = [
 // Web pública cuando la del repo no es la buena.
 const WEB = { opoalerta: "https://opoalerta.es" };
 
+// Idioma de la página: <html lang="en"> en / y <html lang="es"> en /es/.
+const IDIOMA = document.documentElement.lang === "es" ? "es" : "en";
+
+// Descripción propia de cada proyecto en los dos idiomas. La de GitHub queda
+// solo como reserva para los repos nuevos que aún no estén aquí.
+const DESCRIPCIONES = {
+  "opoalerta": {
+    en: "Free, unified search engine for public-sector job openings in Spain, built on official open data.",
+    es: "Buscador unificado y gratuito de convocatorias de empleo público en España, sobre datos abiertos oficiales.",
+  },
+  "utrecht-beslist": {
+    en: "Utrecht city council decisions in plain language, in eight languages.",
+    es: "Las decisiones del ayuntamiento de Utrecht en lenguaje claro, en ocho idiomas.",
+  },
+  "utrecht-voor-jou": {
+    en: "Multilingual guide to free benefits, grants and services in Utrecht.",
+    es: "Guía multilingüe de ayudas, subvenciones y servicios gratuitos en Utrecht.",
+  },
+  "gamecalendar-mcp": {
+    en: "MCP server for the GameCalendar database. Read-only by default.",
+    es: "Servidor MCP para la base de datos de GameCalendar. Solo lectura por defecto.",
+  },
+  "filmoteca": {
+    en: "Self-hosted film diary: log, rate and review what you watch.",
+    es: "Diario de cine autoalojado: registra, puntúa y reseña lo que ves.",
+  },
+  "mijnutrecht": {
+    en: "My guide to Utrecht, my new home.",
+    es: "Mi guía de Utrecht, mi nueva casa.",
+  },
+  "mina-pontevedra": {
+    en: "Local guide and digital free tour of Pontevedra, Galicia.",
+    es: "Guía local y free tour digital de Pontevedra, en Galicia.",
+  },
+  "kaktus.dev": {
+    en: "Frontend micro-interactions and Web API patterns in plain HTML, CSS and JS.",
+    es: "Micro-interacciones de frontend y patrones de Web API en HTML, CSS y JS a pelo.",
+  },
+};
+
+const SIN_DESCRIPCION = { en: "No description yet.", es: "Sin descripción todavía." };
+
 // Colores de lenguaje (los de GitHub) para el punto de cada tarjeta.
 const COLORES = {
   JavaScript: "#f1e05a",
@@ -41,7 +83,8 @@ function tarjeta(repo) {
   titulo.textContent = repo.name;
 
   const texto = document.createElement("p");
-  texto.textContent = repo.description || "Sin descripción todavía.";
+  texto.textContent =
+    DESCRIPCIONES[repo.name]?.[IDIOMA] || repo.description || SIN_DESCRIPCION[IDIOMA];
 
   enlace.append(titulo, texto);
 

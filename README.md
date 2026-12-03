@@ -32,3 +32,10 @@ Cuando propague: Settings → Pages → marcar **Enforce HTTPS**.
 
 Al tener dominio, las webs de proyecto de Pages (`zaswear.github.io/chronos-rss/`, …)
 pasan a servirse en `zaswear.es/chronos-rss/`; GitHub redirige las URLs viejas solo.
+
+## Idiomas
+
+Inglés en `/` (`index.html`) y español en `/es/` (`es/index.html`), enlazadas con `hreflang`.
+El selector es el «ES»/«EN» del pie. Al cambiar un texto, cámbialo en las dos páginas.
+Las descripciones de los proyectos están en `DESCRIPCIONES` de `app.js` (en/es); un repo
+nuevo que no esté ahí usa la descripción de GitHub.
