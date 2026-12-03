@@ -10,10 +10,15 @@ const EXCLUIR = new Set([
   "mdmakeit",
   "theartnoveau",
   "tengohambre",
+  "utrecht-beslist", // copia vieja: el bueno está en utrecht-voor-iedereen
 ]);
 
 // Repos de otras organizaciones que sí son míos: la API de usuario no los devuelve.
-const EXTRA = ["opoalerta/opoalerta"];
+const EXTRA = [
+  "opoalerta/opoalerta",
+  "utrecht-voor-iedereen/utrecht-beslist",
+  "utrecht-voor-iedereen/utrecht-voor-jou",
+];
 
 // Web pública cuando la del repo no es la buena.
 const WEB = { opoalerta: "https://opoalerta.es" };
@@ -69,7 +74,7 @@ async function cargar() {
       ),
     );
     const repos = [...(await res.json()), ...extra.filter(Boolean)]
-      .filter((r) => !r.fork && !r.private && !EXCLUIR.has(r.name))
+      .filter((r) => !r.fork && !r.private && !(r.owner.login === USUARIO && EXCLUIR.has(r.name)))
       .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
     if (repos.length) grid.replaceChildren(...repos.map(tarjeta));
   } catch {
