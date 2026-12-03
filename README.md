@@ -15,7 +15,8 @@ python3 -m http.server 8080   # http://localhost:8080
 **Pendiente.** No hay fichero `CNAME` a propósito: con él, GitHub redirige `zaswear.github.io`
 (y todas las webs de proyecto) a `zaswear.es`, y mientras el dominio no resuelva todo se cae.
 Orden: 1) DNS en Hostinger, 2) esperar a que `zaswear.es` apunte a GitHub,
-3) `echo zaswear.es > CNAME` y push (o Settings → Pages → Custom domain).
+3) `echo zaswear.es > CNAME`, 4) cambiar `https://zaswear.github.io` por `https://zaswear.es`
+en `index.html` y `es/index.html` (canonical, hreflang y og:*), y push.
 
 DNS de `zaswear.es` en Hostinger:
 
@@ -39,3 +40,8 @@ Inglés en `/` (`index.html`) y español en `/es/` (`es/index.html`), enlazadas 
 El selector es el «ES»/«EN» del pie. Al cambiar un texto, cámbialo en las dos páginas.
 Las descripciones de los proyectos están en `DESCRIPCIONES` de `app.js` (en/es); un repo
 nuevo que no esté ahí usa la descripción de GitHub.
+
+## Miniatura al compartir
+
+`og.jpg` (1200×630, JPG para que WhatsApp la enseñe). Sale de `logoembebido.png` con
+`ffmpeg -i logoembebido.png -vf scale=1200:630 -q:v 3 og.jpg`. Las URLs de og:* deben ser absolutas.
