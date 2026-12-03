@@ -7,9 +7,7 @@ const USUARIO = "zaswear";
 const EXCLUIR = new Set([
   `${USUARIO}.github.io`,
   "open-refugio",
-  "mdmakeit",
   "theartnoveau",
-  "utrecht-beslist", // copia vieja: el bueno está en utrecht-voor-iedereen
 ]);
 
 // Repos de otras organizaciones que sí son míos: la API de usuario no los devuelve.
