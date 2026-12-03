@@ -9,7 +9,6 @@ const EXCLUIR = new Set([
   "open-refugio",
   "mdmakeit",
   "theartnoveau",
-  "tengohambre",
   "utrecht-beslist", // copia vieja: el bueno está en utrecht-voor-iedereen
 ]);
 
