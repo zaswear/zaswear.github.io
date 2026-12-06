@@ -143,6 +143,31 @@ h2 { font-size: 1.2rem; }
   letter-spacing: .01em;
 }
 
+/* Experiencia profesional: etiquetas planas, no botones */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skills li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem .5rem;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text-strong);
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .skills { gap: .5rem; }
+  .skills li { font-size: 12px; padding: .6rem .25rem; }
+}
+
 /* Pie */
 .footer {
   display: flex;
@@ -242,4 +267,9 @@ h2 { font-size: 1.2rem; }
   90.899% { background-position-x: 0.0000%; }
   92.972% { background-position-x: 16.6667%; }
   95.046% { background-position-x: 0.0000%; }
+}
+
+/* Con cuatro enlaces en el pie, 2rem de hueco partía el copyright en móvil */
+@media (max-width: 480px) {
+  .footer { gap: 1.25rem; }
 }
